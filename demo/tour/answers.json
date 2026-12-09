@@ -1,0 +1,31 @@
+{
+  "about": "The chat answers of the online demo. Each one is a call of the chat's show tool, as the AI makes it; demo/build_site.py runs it through chat.py against the demo build, so the page gets the same events a live answer sends. Questions are matched case- and punctuation-insensitively.",
+  "answers": [
+    {"q": "Show me the trips I took with Jonas",
+     "show": {"select": [{"kind": "person", "name": "Jonas"}], "dots": ["trips"]}},
+    {"q": "Replay my trip to Croatia with Lukas and Hanna",
+     "show": {"select": [{"kind": "trip", "name": "near Split"}], "replay": true}},
+    {"q": "How many Christmases did I spend with my family?",
+     "show": {"select": [{"kind": "trip", "name": "Leipzig"}], "view": "timeline", "dots": ["people"],
+              "answer": "7 Christmases in Leipzig, 2019 to 2025, each one with Mom, Dad and Lena"}},
+    {"q": "When did I see Jonas, compared with Sanne?",
+     "show": {"select": [{"kind": "person", "name": "Jonas"}], "compare": [{"kind": "person", "name": "Sanne"}]}},
+    {"q": "Who are the people in my life?",
+     "show": {"select": [], "view": "graph", "main": "people"}},
+    {"q": "Tell me about my time in Kyoto",
+     "show": {"select": [{"kind": "lived", "name": "Kyoto"}], "view": "review"}},
+    {"q": "What are my records?",
+     "show": {"select": [], "view": "stats", "stat": "records"}},
+    {"q": "What was I up to in 2024?",
+     "show": {"select": [{"kind": "year", "name": "2024"}], "view": "review"}},
+    {"q": "Show my trips to United Kingdom",
+     "show": {"select": [{"kind": "country", "name": "United Kingdom"}], "view": "globe", "dots": ["trips"]}},
+    {"q": "When was I in Glasgow, and who was with me?",
+     "show": {"select": [{"kind": "place", "name": "Glasgow"}], "view": "timeline", "dots": ["people"]}},
+    {"q": "Which countries have I been to?",
+     "show": {"select": [], "view": "stats", "stat": "countries by continent"}},
+    {"q": "Who is in most of my photos?",
+     "show": {"select": [], "view": "stats", "stat": "people"}}
+  ],
+  "fallback": "This online demo plays back answers prepared for it, so it can't look that up. Try one of the questions on Home. To ask about your own photos, get Life Atlas from github.com/LeonAckermann/life-atlas: it runs on your computer, and chats with Claude, ChatGPT or a model on your computer."
+}

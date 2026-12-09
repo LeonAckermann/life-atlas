@@ -24,3 +24,6 @@ desktop.ini
 .vscode/
 .claude/
 demo/demo-labels.json
+
+# the online demo (demo/build_site.py)
+site/

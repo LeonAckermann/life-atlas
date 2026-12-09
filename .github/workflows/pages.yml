@@ -1,0 +1,45 @@
+name: demo site
+# Builds the online demo (the page on made-up photos, with its guided tour) and publishes it on GitHub Pages.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: python -m pip install -r requirements.txt
+      - name: Download town names
+        run: python pipeline/assets.py
+      - name: Build the demo
+        run: |
+          python demo/make_demo_takeout.py
+          python pipeline/build.py demo/takeout-demo.zip --demo --day-labels demo/demo-labels.json
+      - name: Make the site
+        run: python demo/build_site.py
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -2330,7 +2330,9 @@
   }
   // Previews are cached by the browser for a day, so their address carries the build time:
   // after a rebuild, photo 12 may be a different picture.
-  const photoUrl = (i, size) => `photo/${i}/${size}?v=${encodeURIComponent(D.meta.generated)}`;
+  // A static copy of the page (the online demo) has no server and brings its own photos.
+  const photoUrl = (i, size) => (window.LifeAtlasStatic ? window.LifeAtlasStatic.photo(i, size)
+    : `photo/${i}/${size}?v=${encodeURIComponent(D.meta.generated)}`);
 
   /** The panel's photos and notes, by day: a day's notes come before its photos. All, only photos, or only notes. */
   function fillPane(keepScroll) {
