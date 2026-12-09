@@ -1,6 +1,6 @@
 /* Life Atlas, the online demo: stands in for the server (demo photos, chat answers) and plays a guided tour.
    Loaded before app.js by the page demo/build_site.py writes. ?tour=auto starts the tour at once; ?video also hides
-   its controls, for recording. */
+   its controls, for recording, and ?clean its captions too (for the website's clips). */
 (() => {
   'use strict';
   const DEMO = window.LIFE_ATLAS_DEMO;
@@ -8,6 +8,10 @@
   const params = new URLSearchParams(location.search);
   const VIDEO = params.has('video');
   const AUTO = VIDEO || params.get('tour') === 'auto';
+  const CLEAN = params.has('clean');
+  const ALONE = window.top === window;  // opened on its own, not over the website: link back to it
+  const SITE = ALONE ? '<a href="../">About Life Atlas</a>' : '';
+  window.__tourLog = [];  // when each step started (performance.now()), for demo/record_tour.py --clips
 
   // Every visit starts fresh: no chat, layout or memories from the last one (the light/dark choice stays).
   try {
@@ -203,6 +207,7 @@
     input.blur();
     await wait(400);
     await until(() => !answering, 15000);
+    window.__tourLog.push({ step: T.step, t: performance.now() - 300, shown: true });  // the answer is on screen
     await wait(1600);
     // the answer is the view: fold the conversation away so it doesn't cover it
     if (fold && $('chat').classList.contains('dock') && !$('chat').classList.contains('folded')) $('chat-fold').click();
@@ -338,7 +343,7 @@
   }
   function showBar() {
     if (!bar) {
-      bar = el(`<div class="tour-bar${VIDEO ? ' video' : ''}" role="status" aria-live="polite">
+      bar = el(`<div class="tour-bar${VIDEO ? ' video' : ''}${CLEAN ? ' clean' : ''}" role="status" aria-live="polite">
         <div class="tour-say"></div>
         <div class="tour-ctl">
           <span class="tour-dots"></span>
@@ -394,6 +399,7 @@
     showBar();
     for (let i = from; i < STEPS.length && T.on; i++) {
       T.step = i;
+      window.__tourLog.push({ step: i, t: performance.now() });
       const run = ++T.run;
       say(i);
       try {
@@ -434,7 +440,7 @@
       <div class="tour-acts">
         <button type="button" class="primary" data-t="${start ? 'play' : 'explore'}">${start ? '▶ Take the 2-minute tour' : 'Look around yourself'}</button>
         <button type="button" data-t="${start ? 'explore' : 'play'}">${start ? 'Look around myself' : 'Watch again'}</button>
-        <a href="${REPO}" target="_blank" rel="noopener">Get it on GitHub</a>
+        ${SITE}<a href="${REPO}" target="_blank" rel="noopener">Get it on GitHub</a>
       </div></div>`);
     card.addEventListener('click', (e) => {
       const b = e.target.closest('[data-t]');
@@ -447,7 +453,7 @@
   }
   function showPill() {
     if (!pill) {
-      pill = el(`<div class="tour-pill"><button type="button" data-t="play">▶ Tour</button><a href="${REPO}" target="_blank" rel="noopener">GitHub</a></div>`);
+      pill = el(`<div class="tour-pill"><button type="button" data-t="play">▶ Tour</button>${SITE}<a href="${REPO}" target="_blank" rel="noopener">GitHub</a></div>`);
       pill.querySelector('[data-t="play"]').addEventListener('click', () => { resetPage(); play(0); });
       document.body.append(pill);
     }

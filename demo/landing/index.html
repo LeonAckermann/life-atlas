@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Life Atlas: the story of your life, from the photos you already have</title>
+  <meta name="description" content="Life Atlas turns your photo library into a map of your life: where you lived, every trip, who was there and what you did. Free, open source, and it runs on your computer.">
+  <meta property="og:title" content="Life Atlas">
+  <meta property="og:description" content="The story of your life, from the photos you already have. Free, open source, runs on your computer.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1e1e1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1e1e'/%3E%3Cpath d='M9 21L16 10L24 19' stroke='%23666' stroke-width='1.6' fill='none'/%3E%3Ccircle cx='9' cy='21' r='4' fill='%23c4c4c4'/%3E%3Ccircle cx='16' cy='10' r='3.4' fill='%23e76624'/%3E%3Ccircle cx='24' cy='19' r='3.4' fill='%2300a888'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#why">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Life Atlas, back to the top">
+    <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M9 21L16 10L24 19" stroke="#666" stroke-width="1.6" fill="none"/><circle cx="9" cy="21" r="4" fill="#c4c4c4"/><circle cx="16" cy="10" r="3.4" fill="#e76624"/><circle cx="24" cy="19" r="3.4" fill="#00a888"/></svg>
+    Life Atlas
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#why">Why</a>
+    <a href="#features">What it does</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#start">Get it</a>
+  </nav>
+  <div class="nav-acts">
+    <a class="btn ghost small" href="https://github.com/LeonAckermann/life-atlas" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <button type="button" class="btn primary small" data-play>▶ Play demo</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. the promise -->
+  <section class="hero" aria-labelledby="hero-h">
+    <canvas class="hero-graph" id="hero-graph" aria-hidden="true"></canvas>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="hero-text">
+      <p class="chip intro" style="--d:0ms"><i class="dot people"></i> Free · open source · runs on your computer</p>
+      <h1 id="hero-h" class="intro" style="--d:120ms">Your photos already know <span class="grad">the story of your life.</span></h1>
+      <p class="lead intro" style="--d:260ms">Where you lived, every trip you took, who was there and what you did. Life Atlas reads it from the photos
+        you already have and turns it into a map of your life that you can explore, and ask questions.</p>
+      <div class="acts intro" style="--d:400ms">
+        <button type="button" class="btn primary big" data-play>▶ Play the 2-minute demo</button>
+        <a class="btn ghost big" href="#start">Get it free</a>
+      </div>
+      <p class="fine intro" style="--d:520ms">For Mac, Windows and Linux · any photo folder, Apple Photos or Google Photos</p>
+    </div>
+    <ul class="legend intro" style="--d:900ms" aria-label="What the dots are">
+      <li><i class="dot home"></i>places you lived</li>
+      <li><i class="dot trips"></i>trips</li>
+      <li><i class="dot people"></i>people</li>
+      <li><i class="dot activities"></i>what you did</li>
+    </ul>
+    <a class="scroll-cue" href="#why" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- 2. the problem -->
+  <section class="why" id="why" aria-labelledby="why-h">
+    <div class="wrap narrow">
+      <p class="eyebrow" data-reveal>The problem</p>
+      <h2 id="why-h" data-reveal>Thousands of photos. <span class="dim">No story.</span></h2>
+      <p class="body" data-reveal>Your camera roll is an endless grid, sorted by date. Somewhere in it are the years in Utrecht,
+        the spring in Croatia and the friend you haven't seen since. But you can't ask it when you moved, how often you went home
+        for Christmas, or who was there.</p>
+      <p class="body strong" data-reveal>Life Atlas can. It finds the shape of your life inside the grid.</p>
+    </div>
+    <div class="wrap">
+      <figure class="morph" id="morph" data-reveal aria-label="A grid of photos turning into a map of homes, trips and people">
+        <figcaption class="morph-count" aria-live="polite">
+          <span class="mc-a"><b data-count="6358">0</b> photos</span>
+          <span class="mc-b"><b>7</b> homes · <b>55</b> trips · <b>20</b> people · <b>13</b> countries</span>
+        </figcaption>
+        <div class="morph-stage" id="morph-stage"></div>
+        <button type="button" class="morph-again" id="morph-again" hidden>↺ Again</button>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. what it does -->
+  <section class="features" id="features" aria-label="What Life Atlas does">
+    <div class="wrap">
+      <article class="feature">
+        <div class="f-text" data-reveal>
+          <p class="eyebrow"><i class="dot home"></i>Your chapters</p>
+          <h2>It finds the chapters of your life</h2>
+          <p class="body">From where your photos were taken, night after night, Life Atlas works out where you lived, when you moved,
+            and every trip you took from each home. No tagging, no albums, nothing to sort.</p>
+          <ul class="ticks"><li>Homes, moves and trips, found on their own</li><li>One card per chapter, with its best photos and its people</li></ul>
+        </div>
+        <div class="f-media" data-reveal><div class="window"><div class="win-bar"><i></i><i></i><i></i><span>Home</span></div><video muted loop playsinline preload="none" poster="media/clips/clip-0.jpg" data-src="media/clips/clip-0.mp4"></video></div></div>
+      </article>
+
+      <article class="feature flip">
+        <div class="f-text" data-reveal>
+          <p class="eyebrow"><i class="dot people"></i>Chat</p>
+          <h2>Ask in your own words</h2>
+          <p class="body">“Show me the trips I took with Jonas.” The answer isn't a wall of text: Life Atlas selects the places, trips
+            and people you asked about, and opens exactly those photos. Then refine it: only 2019, only by the sea.</p>
+          <ul class="ticks"><li>Works with Claude, ChatGPT or a free AI model on your computer</li><li>Tell it what it got wrong, and it fixes the map</li></ul>
+        </div>
+        <div class="f-media" data-reveal><div class="window"><div class="win-bar"><i></i><i></i><i></i><span>Chat › Graph</span></div><video muted loop playsinline preload="none" poster="media/clips/clip-1.jpg" data-src="media/clips/clip-1.mp4"></video></div></div>
+      </article>
+
+      <article class="feature">
+        <div class="f-text" data-reveal>
+          <p class="eyebrow"><i class="dot trips"></i>Globe</p>
+          <h2>Relive a trip, day by day</h2>
+          <p class="body">Replay any trip on a 3D globe. It flies to wherever that day's photos were taken and floats them up, with
+            the people who were there. Replay a summer, a year, or only the days with one friend.</p>
+          <ul class="ticks"><li>Every home, city and trip in its real place</li><li>Your path through the year, traced as it plays</li></ul>
+        </div>
+        <div class="f-media" data-reveal><div class="window"><div class="win-bar"><i></i><i></i><i></i><span>Globe · Replay</span></div><video muted loop playsinline preload="none" poster="media/clips/clip-3.jpg" data-src="media/clips/clip-3.mp4"></video></div></div>
+      </article>
+
+      <article class="feature flip">
+        <div class="f-text" data-reveal>
+          <p class="eyebrow"><i class="dot activities"></i>Timeline</p>
+          <h2>See who was there, and when</h2>
+          <p class="body">How far each trip went, the places you lived, and a row for every person in your photos: when friends came
+            into your life, the years you saw them most, and when you drifted apart.</p>
+          <ul class="ticks"><li>Name a face on a few photos, and it finds that person in the rest</li><li>Compare two people, or two places, side by side</li></ul>
+        </div>
+        <div class="f-media" data-reveal><div class="window"><div class="win-bar"><i></i><i></i><i></i><span>Timeline</span></div><video muted loop playsinline preload="none" poster="media/clips/clip-5.jpg" data-src="media/clips/clip-5.mp4"></video></div></div>
+      </article>
+
+      <article class="feature">
+        <div class="f-text" data-reveal>
+          <p class="eyebrow"><i class="dot home"></i>Review</p>
+          <h2>Every chapter becomes a story</h2>
+          <p class="body">Pick a year, a home, a trip or a person, and get its story on one page: the numbers, the firsts, the best
+            photos, and the memories you wrote down. Life Atlas asks you questions to help you remember.</p>
+          <ul class="ticks"><li>Write memories (or dictate them, on a Mac), linked to places and people</li><li>Records: your longest trip, your busiest day, your quietest stretch</li></ul>
+        </div>
+        <div class="f-media" data-reveal><div class="window"><div class="win-bar"><i></i><i></i><i></i><span>Review</span></div><video muted loop playsinline preload="none" poster="media/clips/clip-7.jpg" data-src="media/clips/clip-7.mp4"></video></div></div>
+      </article>
+
+      <article class="feature flip">
+        <div class="f-text" data-reveal>
+          <p class="eyebrow"><i class="dot trips"></i>Print</p>
+          <h2>Your life, on one page</h2>
+          <p class="body">A poster of all your chapters and trips, ready to print or save as a PDF. Or a book of your story, a chapter
+            per home, with every memory in it. A good present for the people who were there.</p>
+          <ul class="ticks"><li>A3 poster and A4 book, straight from your browser</li></ul>
+        </div>
+        <div class="f-media" data-reveal><div class="window"><div class="win-bar"><i></i><i></i><i></i><span>Poster</span></div><video muted loop playsinline preload="none" poster="media/clips/clip-9.jpg" data-src="media/clips/clip-9.mp4"></video></div></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. the demo, once more -->
+  <section class="band" aria-labelledby="band-h">
+    <div class="wrap band-in" data-reveal>
+      <div>
+        <h2 id="band-h">See it with a whole life in it</h2>
+        <p class="body">The demo is the real app, with a made-up person: 8 years, 7 homes, 55 trips and 6,358 photos. A two-minute tour plays by itself. Stop it whenever you like and look around.</p>
+      </div>
+      <div class="acts">
+        <button type="button" class="btn primary big" data-play>▶ Play the demo</button>
+        <button type="button" class="btn ghost big" data-video>Watch the video</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. privacy -->
+  <section class="privacy" id="privacy" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <p class="eyebrow center" data-reveal>Private by design</p>
+      <h2 class="center" id="privacy-h" data-reveal>Your life stays on your computer.</h2>
+      <p class="body center narrow-p" data-reveal>Your photos are the most personal data you have. Life Atlas never needs them anywhere else.</p>
+      <div class="cards three">
+        <div class="card" data-reveal style="--d:0ms">
+          <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="18" rx="2.5"/><path d="M3 31h34"/><circle cx="16" cy="18" r="2.2" class="f-home"/><circle cx="24" cy="15" r="1.8" class="f-trip"/><circle cx="23" cy="22" r="1.8" class="f-people"/><path d="M16 18L24 15M16 18L23 22" class="thin"/></svg>
+          <h3>Nothing is uploaded</h3>
+          <p>It reads your photos where they are, on your disk, your NAS or in Apple Photos, and never uploads or changes them.</p>
+        </div>
+        <div class="card" data-reveal style="--d:120ms">
+          <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 11h24a3 3 0 013 3v11a3 3 0 01-3 3H18l-7 5v-5H8a3 3 0 01-3-3V14a3 3 0 013-3z"/><circle cx="14" cy="19.5" r="1.6" class="f-people"/><circle cx="20" cy="19.5" r="1.6" class="f-people"/><circle cx="26" cy="19.5" r="1.6" class="f-people"/></svg>
+          <h3>You choose the AI</h3>
+          <p>Use a free model on your computer, and nothing leaves it at all. Or Claude or ChatGPT with your own key: they see names and dates, never your photos.</p>
+        </div>
+        <div class="card" data-reveal style="--d:240ms">
+          <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M14 13l-7 7 7 7M26 13l7 7-7 7M22 10l-4 20"/></svg>
+          <h3>Open source</h3>
+          <p>MIT licensed, with every line on GitHub. No account, no subscription, no tracking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. what it works with -->
+  <section class="sources" aria-labelledby="src-h">
+    <div class="wrap">
+      <h2 class="center" id="src-h" data-reveal>Works with the photos you already have</h2>
+      <div class="cards three">
+        <div class="card" data-reveal style="--d:0ms">
+          <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 12a3 3 0 013-3h8l3 3h13a3 3 0 013 3v14a3 3 0 01-3 3H8a3 3 0 01-3-3z"/></svg>
+          <h3>Any folder</h3>
+          <p>On your computer, an external drive, a NAS, OneDrive or Dropbox. On Windows, macOS and Linux.</p>
+        </div>
+        <div class="card" data-reveal style="--d:120ms">
+          <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><g class="petals"><ellipse cx="20" cy="11" rx="4" ry="6"/><ellipse cx="20" cy="29" rx="4" ry="6"/><ellipse cx="11" cy="20" rx="6" ry="4"/><ellipse cx="29" cy="20" rx="6" ry="4"/></g></svg>
+          <h3>Apple Photos</h3>
+          <p>Your Photos library on a Mac, read directly, with the people you already named in it.</p>
+        </div>
+        <div class="card" data-reveal style="--d:240ms">
+          <svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 8h12l6 6v18a2 2 0 01-2 2H12a2 2 0 01-2-2V10a2 2 0 012-2z"/><path d="M24 8v6h6M15 21h10M15 26h7" class="thin"/></svg>
+          <h3>Google Photos</h3>
+          <p>A Takeout export, zip files and all. Mix it with your other photos as you like.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. get it -->
+  <section class="start" id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <p class="eyebrow center" data-reveal>Get started</p>
+      <h2 class="center" id="start-h" data-reveal>Three steps to your atlas</h2>
+      <ol class="steps" data-reveal>
+        <li><span class="n">1</span><h3>Download</h3><p>Get the ZIP from GitHub and unzip it. You need Python 3.10 or newer.</p></li>
+        <li><span class="n">2</span><h3>Double-click start</h3><p><code>start.command</code> on a Mac, <code>start.bat</code> on Windows, <code>start.sh</code> on Linux. It sets itself up.</p></li>
+        <li><span class="n">3</span><h3>Pick your photos</h3><p>Choose a folder, Apple Photos or a Takeout export in your browser, and Life Atlas builds your atlas.</p></li>
+      </ol>
+      <div class="acts center" data-reveal>
+        <a class="btn primary big" href="https://github.com/LeonAckermann/life-atlas/archive/refs/heads/main.zip">Download Life Atlas</a>
+        <a class="btn ghost big" href="https://github.com/LeonAckermann/life-atlas" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <p class="fine center" data-reveal>Or: <code>git clone https://github.com/LeonAckermann/life-atlas</code></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Life Atlas · MIT license · <a href="https://github.com/LeonAckermann/life-atlas" target="_blank" rel="noopener">GitHub</a></span>
+    <span class="fine">The demo shows a made-up person with made-up photos. Place names from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>.</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="ov-box" role="dialog" aria-modal="true" aria-label="Life Atlas demo">
+    <div class="ov-bar">
+      <span class="ov-title"><i class="dot trips"></i><span id="ov-title">Life Atlas · demo with made-up photos</span></span>
+      <a class="ov-link" id="ov-tab" href="demo/?tour=auto" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button type="button" class="ov-close" id="ov-close" aria-label="Close">×</button>
+    </div>
+    <div class="ov-body" id="ov-body"></div>
+  </div>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

@@ -61,6 +61,7 @@
 .tour-dots i.done { background: var(--t-dim); }
 .tour-dots i.now { background: var(--t-accent); }
 .tour-bar.video .tour-ctl button { display: none; }
+.tour-bar.clean { visibility: hidden; }
 .tour-bar.video .tour-ctl { margin-top: 7px; }
 
 /* the start and end cards */
@@ -84,7 +85,7 @@
 .tour-fine { color: var(--t-dim); font-size: 13px; }
 .tour-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .tour-acts[hidden] { display: none; }
-.tour-acts a { margin-left: auto; }
+.tour-acts a:first-of-type { margin-left: auto; }
 .tour-url { margin: 14px 0 0; font-weight: 600; color: var(--t-accent); font-size: 15px; }
 
 /* back to the tour, while you look around */

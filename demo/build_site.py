@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Make the online demo: the page on the demo data as plain files, with a guided tour, for any web host.
+"""Make the website: a page about Life Atlas, with the app on the demo data (and its guided tour) in demo/, as plain
+files for any web host.
 
     python3 pipeline/assets.py            # town names, once
     python3 demo/make_demo_takeout.py
     python3 pipeline/build.py demo/takeout-demo.zip --demo --day-labels demo/demo-labels.json
     python3 demo/build_site.py            # writes site/: upload it to any web host as it is
 
+site/index.html is the page about Life Atlas (demo/landing/), site/demo/ the app, site/media/ the video and clips.
+
 The page has no server behind it here: demo/tour/tour.js answers its few calls, draws the demo photos
 in the browser and plays the chat answers in demo/tour/answers.json. Those are calls of the chat's show
 tool, run through chat.py against this build, so they select what a live answer would. Only a demo build
-is accepted: your own photos never end up in the folder. The recorded tour (docs/media/tour.mp4, made with
-demo/record_tour.py) is copied along, so the page can link to it."""
+is accepted: your own photos never end up in the folder. The recorded tour and the clips (docs/media/, made with
+demo/record_tour.py) are copied along."""
 from __future__ import annotations
 
 import argparse
@@ -23,6 +26,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.join(ROOT, "web")
 TOUR = os.path.join(ROOT, "demo", "tour")
+LANDING = os.path.join(ROOT, "demo", "landing")
 MEDIA = os.path.join(ROOT, "docs", "media")
 DESCRIPTION = ("Life Atlas turns a photo library into the story of a life: where you lived, where you went and who "
                "was there. A guided tour on made-up photos.")
@@ -92,18 +96,19 @@ def main() -> int:
     fallback = [[700 + 28 * i, ev] for i, (_, ev) in enumerate(fallback)]
     fallback.append([fallback[-1][0] + 50, {"type": "done", "rebuilt": False}])
 
-    out = os.path.abspath(args.out)
-    if os.path.isdir(out):
-        shutil.rmtree(out)
+    site = os.path.abspath(args.out)
+    if os.path.isdir(site):
+        shutil.rmtree(site)
+    shutil.copytree(LANDING, site)  # the page about Life Atlas
+    if os.path.isdir(MEDIA):
+        shutil.copytree(MEDIA, os.path.join(site, "media"))
+    out = os.path.join(site, "demo")  # the app
     os.makedirs(out)
     for name in os.listdir(WEB):
         if name.endswith((".js", ".css")):
             shutil.copy2(os.path.join(WEB, name), out)
     for name in ("tour.js", "tour.css"):
         shutil.copy2(os.path.join(TOUR, name), out)
-    for name in ("tour.mp4", "tour.jpg"):
-        if os.path.exists(os.path.join(MEDIA, name)):
-            shutil.copy2(os.path.join(MEDIA, name), out)
     with open(os.path.join(out, "demo-data.js"), "w", encoding="utf-8") as fh:
         fh.write("// The demo's photo index and chat answers (made by demo/build_site.py)\n")
         fh.write("window.LIFE_ATLAS_DEMO = ")
@@ -126,9 +131,10 @@ def main() -> int:
         raise SystemExit("web/index.html changed: update how demo/build_site.py adds the tour.")
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
-    open(os.path.join(out, ".nojekyll"), "w").close()  # GitHub Pages: serve the files as they are
-    size = sum(os.path.getsize(os.path.join(out, f)) for f in os.listdir(out))
-    print(f"Wrote {out} ({len(os.listdir(out))} files, {size / 1e6:.1f} MB, {len(answers)} chat answers).")
+    open(os.path.join(site, ".nojekyll"), "w").close()  # GitHub Pages: serve the files as they are
+    files = [os.path.join(d, f) for d, _, fs in os.walk(site) for f in fs]
+    size = sum(os.path.getsize(f) for f in files)
+    print(f"Wrote {site} ({len(files)} files, {size / 1e6:.1f} MB, {len(answers)} chat answers).")
     return 0
 
 

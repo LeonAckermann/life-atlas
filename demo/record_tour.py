@@ -7,7 +7,10 @@
 
 It opens the page with ?video (the tour starts at once, without its buttons), keeps every frame the
 browser paints until the tour's last card has been up a few seconds, and makes an MP4 from them.
---shots DIR also saves a screenshot every few seconds, to look the tour over."""
+--shots DIR also saves a screenshot every few seconds, to look the tour over. --clips 1,3 also cuts those steps
+into short silent clips (clip-1.mp4, and clip-1.jpg from its middle) for the website. A clip starts when the step's
+answer shows (1:ask keeps the question being typed); record them with --url ...?video&clean, which hides the
+captions, and a smaller --size, so the app's text is bigger in them."""
 from __future__ import annotations
 
 import argparse
@@ -31,6 +34,9 @@ def main() -> int:
     ap.add_argument("--shots", help="also save a screenshot every --every seconds into this folder")
     ap.add_argument("--every", type=float, default=3.0)
     ap.add_argument("--limit", type=float, default=240, help="give up after this many seconds")
+    ap.add_argument("--clips", help="steps to cut into clips, like 1,3,5 (counted from 0)")
+    ap.add_argument("--clips-out", default=os.path.join(ROOT, "docs", "media", "clips"))
+    ap.add_argument("--clip-max", type=float, default=16, help="the longest a clip may be, in seconds")
     args = ap.parse_args()
     try:
         from playwright.sync_api import sync_playwright
@@ -77,6 +83,8 @@ def main() -> int:
         else:
             print("The tour didn't finish in time; keeping what was recorded.", file=sys.stderr)
         cdp.send("Page.stopScreencast")
+        # when each step started, on the same clock as the frames (seconds since 1970)
+        steps = page.evaluate("window.__tourLog.map((x) => [x.step, (performance.timeOrigin + x.t) / 1000, !!x.shown])")
         page.screenshot(path=os.path.splitext(args.out)[0] + ".jpg", type="jpeg", quality=88)
         browser.close()
 
@@ -95,7 +103,32 @@ def main() -> int:
                    check=True)
     secs = frames[-1][0] - frames[0][0]
     print(f"Wrote {args.out} ({secs:.0f} s, {os.path.getsize(args.out) / 1e6:.1f} MB).")
+    if args.clips:
+        cut_clips(args, imageio_ffmpeg.get_ffmpeg_exe(), steps, frames[0][0], frames[-1][0])
     return 0
+
+
+def cut_clips(args, ffmpeg: str, steps: list, t0: float, t_end: float) -> None:
+    """One clip per chosen step, from its start to the next step's (at most --clip-max), smaller than the video."""
+    os.makedirs(args.clips_out, exist_ok=True)
+    starts = {step: t - t0 for step, t, shown in steps if not shown}
+    shown = {step: t - t0 for step, t, s in steps if s}
+    order = sorted(starts.values()) + [t_end - t0]
+    for spec in args.clips.split(","):
+        want, _, how = spec.partition(":")
+        want = int(want)
+        if want not in starts:
+            print(f"Step {want} never started: no clip.", file=sys.stderr)
+            continue
+        a = (shown[want] - 0.5) if want in shown and how != "ask" else starts[want] + 0.2
+        b = min(next(t for t in order if t > starts[want]), a + args.clip_max)
+        out = os.path.join(args.clips_out, f"clip-{want}.mp4")
+        subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-ss", f"{a:.2f}", "-i", args.out, "-t", f"{b - a:.2f}",
+                        "-an", "-vf", "scale=1200:-2,fps=30", "-c:v", "libx264", "-preset", "slow", "-crf", "27",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], check=True)
+        subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-ss", f"{a + min(4.0, (b - a) / 2):.2f}", "-i", args.out, "-frames:v", "1",
+                        "-vf", "scale=1200:-2", "-q:v", "4", os.path.splitext(out)[0] + ".jpg"], check=True)
+        print(f"  clip of step {want}: {b - a:.1f} s, {os.path.getsize(out) / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

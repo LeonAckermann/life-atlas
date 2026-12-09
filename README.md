@@ -18,9 +18,10 @@ Everything runs on your own computer. Your photos are read where they are and ne
 
 [![Life Atlas replaying a trip on the globe, with that day's photos](docs/media/tour.jpg)](https://leonackermann.github.io/life-atlas/)
 
-**[Try the online demo](https://leonackermann.github.io/life-atlas/)**: a two-minute guided tour that plays by
-itself, on a made-up life with made-up photos. You can stop it at any point and look around yourself. Or
-**[watch the tour as a video](https://leonackermann.github.io/life-atlas/tour.mp4)** (2 min).
+**[The website](https://leonackermann.github.io/life-atlas/)** shows what Life Atlas does, with
+**[a demo you can play](https://leonackermann.github.io/life-atlas/demo/?tour=auto)**: the real app on a made-up
+life with made-up photos, and a two-minute tour that plays by itself. Stop it at any point and look around yourself.
+Or **[watch the tour as a video](https://leonackermann.github.io/life-atlas/media/tour.mp4)** (2 min).
 
 ## Start
 
@@ -174,13 +175,16 @@ The start scripts run `launch.py`, which sets up `.venv` and runs `serve.py`. Yo
 On Windows, use `.venv\Scripts\python.exe` instead of `.venv/bin/python`. For tuning flags (`--move-cost`,
 `--radius-km`, …) and the format of `overrides.json`, see the [guide](docs/GUIDE.md#how-it-works).
 
-### The online demo
+### The website and the online demo
 
-After building the demo (the last build command above), `demo/build_site.py` writes the online demo to `site/`:
-the page as plain files with the guided tour, for any web host. GitHub Pages publishes it on every push to `main`
-(`.github/workflows/pages.yml`). It only accepts a demo build, so your own photos never end up there. To change
-the tour, edit `demo/tour/tour.js` (the steps and captions) and `demo/tour/answers.json` (the chat's answers).
-`demo/record_tour.py` records it again as `docs/media/tour.mp4`.
+After building the demo (the last build command above), `demo/build_site.py` writes the website to `site/`, as
+plain files for any web host: the page about Life Atlas (`demo/landing/`), the app on the demo data with its
+guided tour in `site/demo/`, and the video and clips in `site/media/`. GitHub Pages publishes it on every push to
+`main` (`.github/workflows/pages.yml`). It only accepts a demo build, so your own photos never end up there.
+
+To change the tour, edit `demo/tour/tour.js` (the steps and captions) and `demo/tour/answers.json` (the chat's
+answers). `demo/record_tour.py` records it again as `docs/media/tour.mp4`, and cuts the website's clips
+(`--clips`, see its help).
 
 ## Files
 
@@ -197,8 +201,8 @@ pipeline/            build.py (the build) · imaging.py (read photos: Pillow, or
                      places.py · analyze.py (homes, trips, people) · faces.py · photoindex.py · assets.py (downloads)
 tools/               Swift helpers for macOS (ImageIO/Vision, dictation), compiled on first use if Xcode tools exist
 web/                 the page: index.html · app.js · setup.js · style.css (data.js and photos.js are yours)
-demo/                make_demo_takeout.py: the made-up demo life · build_site.py, tour/: the online demo
-                     record_tour.py: the tour as a video
+demo/                make_demo_takeout.py: the made-up demo life · build_site.py: the website
+                     landing/: the page about Life Atlas · tour/: the demo's tour · record_tour.py: video, clips
 ```
 
 ## Credits
