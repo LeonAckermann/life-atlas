@@ -1,0 +1,9 @@
+# What the start scripts install into .venv (launch.py). Only Pillow is needed to read photo folders;
+# each of the others adds something, and Life Atlas still starts if one can't be installed.
+Pillow>=10.4                    # reading photos: dates, places, previews
+pillow-heif>=0.18               # iPhone photos (HEIC)
+anthropic>=2.17                 # the chat: Claude, and local models in Ollama
+numpy>=1.26                     # faces and activities
+opencv-python-headless>=4.10    # faces and activities (on-device models)
+certifi                         # HTTPS certificates for the downloads
+tzdata                          # time zones (Windows has none built in)

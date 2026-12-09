@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Embedded into tools/bin/speech-tool when speech.py compiles it (macOS stops
+     a program that asks for Speech Recognition without a usage description). -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>local.lifeatlas.speech-tool</string>
+	<key>CFBundleName</key>
+	<string>Life Atlas dictation</string>
+	<key>CFBundleDisplayName</key>
+	<string>Life Atlas dictation</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Life Atlas turns your spoken answers into text. This happens on this Mac only: recordings are never sent to Apple or anyone else, and are deleted right after.</string>
+</dict>
+</plist>

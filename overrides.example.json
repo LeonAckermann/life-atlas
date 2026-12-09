@@ -1,0 +1,24 @@
+{
+  "not_home": [
+    {"place": "Innsbruck", "note": "only visiting"}
+  ],
+  "homes": [
+    {"place": "Edinburgh", "from": "2023-05-01", "to": "2023-12-20"}
+  ],
+  "merge_places": [
+    {"into": "Bolzano", "from": ["near Merano"]}
+  ],
+  "rename_places": {
+    "Burjassot": "Valencia"
+  },
+  "rename_people": {
+    "Mom": "Mama"
+  },
+  "hide_people": [],
+  "day_labels": {
+    "2021-12-11": ["University"]
+  },
+  "settings": {
+    "move_cost": 15
+  }
+}
